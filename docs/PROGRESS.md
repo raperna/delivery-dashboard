@@ -50,12 +50,6 @@ The per-file breakdown is generated from the suite, not typed in. To regenerate 
 uv run pytest --collect-only -q | Select-String "::" | ForEach-Object { ($_ -split "::")[0] } | Group-Object | Select-Object Count, Name
 ```
 
-## Next action
-
-1. Confirm the live app shows the leadership summary button after the latest push.
-2. Read the README on GitHub from top to bottom and fix any wording.
-3. Close Phase 7.
-
 ## Open items
 
 1. **Sprint dates are typed in.** Replace them with a sprint table once the Jira export is confirmed. Proposed columns: `sprint_id`, `sprint_name`, `board_id`, `state`, `start_date`, `end_date`.

@@ -1,14 +1,69 @@
-# Delivery Metrics Dashboard
+# Project progress
 
-A Streamlit app that reads a Jira changelog export and answers three questions for a delivery manager reporting to leadership:
+Updated at the end of each working session.
 
-1. Will the committed scope for this sprint land, and how confident are we?
-2. Is each team getting better or worse across recent sprints?
-3. What is blocked, who owns unblocking it, and how long has it waited?
+## Phase summary
 
-**Live demo:** https://rpernadeliverydashboard.streamlit.app/
+| # | Phase | Status | Notes |
+|---|---|---|---|
+| 1 | Requirements | Done | Requirements v0.4 closed |
+| 2 | Design | Done | Decisions D-001 to D-012 logged |
+| 3 | Build | In progress | Loader, labels parser, sprint parser done |
+| 4 | Test | Not started | Scenario and scale tests; synthetic generator |
+| 5 | CI/CD | In progress | Tests and ruff lint on every push |
+| 6 | Deploy | Not started | Streamlit Community Cloud, synthetic data only |
+| 7 | Portfolio | In progress | README and architecture note done; coverage and US-10 pending |
+## Phase 3: step tracker
 
-The demo runs on synthetic data only. No company data is in this repository.
+| Step | Item | Status | Tests |
+|---|---|---|---|
+| 1 | Repository skeleton | Done | 1 |
+| 2 | CI pipeline | Done | Green |
+| 3 | Loader and named missing-column errors | Done | 3 |
+| 4 | Labels parser | Done | 5 |
+| 5 | Sprint parser (diff of sprint lists) | Done | 6 |
+| 5a | Story points default and Not assessed rule (D-019) | Done | 9 |
+| 6 | Events table (replay of changes) | Done | 10 |
+| 6a | Sprint membership on any date | Done | 9 |
+| 7 | Commitment at sprint start (D-020) | Done | 10 |
+| 8 | Points and status on any date (D-021) | Done | 7 |
+| 9 | Metrics: throughput, velocity, cycle time | Done | 12 |
+| 10 | Team status rules (D-023, D-024) | Done | 13 |
+| 11 | Team snapshot and team report (D-025, D-026) | Done | 13 |
+| 12 | Blocked items with owners (D-027) | Done | 15 |
+| 13 | Metrics: throughput, velocity, cycle time (D-028 to D-030) | Done | 13 |
+| 14 | Config connection and synthetic scenarios (D-031) | Done | 12 |
+| 15 | Streamlit interface, thin layer over build_report (D-032) | Done (manual check) | 6 |
+| 16 | Trend across sprints (D-035, D-036, D-037) | Done | 17 |
+| 17 | Scale check at 10,000 items (D-038) | Done | 4 |
+| 18 | Scope changes (US-07, D-039) and where-to-look prompts (US-08, D-040); replay cache (D-041) | Done | 12 |
+
+## Current test count
+
+202 passing, 100% line coverage of dashboard/ (CI floor 95%)
+CI fails if coverage of `dashboard/` drops below 95%. The current figure is 100%.
+
+## Next action
+
+Write the events table tests: replay label and sprint changes to rebuild each issue's state on any date.
+
+## Open items
+
+1. **Sprint dates are typed in.** Replace them with a sprint table once the Jira export is confirmed. Proposed columns: `sprint_id`, `sprint_name`, `board_id`, `state`, `start_date`, `end_date`.
+2. **Admin export not yet requested.** Needed: changelog with status, Sprint, labels, assignee, and Story Points, plus the sprint list per board.
+3. **Sprint names containing ", " are split.** The parser splits on comma-space. Test it against the real export.
+4. **2027 local holidays unverified.** Only 2026 is in the holiday fixture. Verify from the Ajuntament `.ics` file before any 2027 sprint is shown.
+5. **Kaggle licence not checked.** The repository holds no Kaggle data. Check the dataset licence before keeping the Kaggle mention in the README. (https://www.kaggle.com/datasets/tedlozzo/apaches-jira-issues?resource=download)
+
+## Scope and limits
+
+**Built:** CSV ingestion with named errors for missing columns, team status with the midpoint and percentage rules, scope changes after the sprint started, where-to-look prompts for At risk and Off track teams, blocked items with owners, the trend across sprints, and the 10,000-item scale check, and a downloadable leadership summary (US-10).
+
+**Not built yet:**
+- Leadership summary export (US-10).
+- Sprint dates are typed in. They will come from a sprint table once the Jira export is confirmed.
+
+**Validation not yet done:** the 5% and 10% thresholds are untested against real sprint history. The linear burn-down is known to misjudge back-loaded work, as the trend view shows.
 
 ## What it shows
 
@@ -20,41 +75,8 @@ The demo runs on synthetic data only. No company data is in this repository.
 - **A trend across sprints** for one team: throughput, velocity, cycle time, and three-sprint rolling velocity.
 - **Leadership summary:** a downloadable HTML page with the team table, scope changes, prompts, blocked items, and legends, ready to print or attach.
 
+**Live demo:** https://rpernadeliverydashboard.streamlit.app/
+
+The demo runs on synthetic data only. No company data is in this repository.
+
 Each column has a legend in the app. Each status and rule links back to a numbered decision in [CHANGELOG.md](CHANGELOG.md).
-
-## How a status is decided
-
-- **Expected** = committed points × working days elapsed ÷ working days in the sprint.
-- **Shortfall** = (expected − done) ÷ committed.
-- **At risk** from a 5% shortfall, **Off track** from 10%, using the percentage alone.
-- **Too early** before working day 5 of a 10-day sprint.
-- **Not assessed** if more than 20% of committed items have no story points, or if the team has no points at all. Blank points count as 1 point and are flagged, not hidden.
-
-Thresholds, the holiday calendar, and the status mapping are in [config.yaml](config.yaml), not in code.
-
-## Run it locally
-
-Requires [uv](https://docs.astral.sh/uv/).
-
-```bash
-git clone https://github.com/raperna/delivery-dashboard.git
-cd delivery-dashboard
-uv sync --locked
-uv run streamlit run app.py
-```
-
-Upload `data/synthetic_changelog.csv` in the sidebar. To generate it:
-
-```bash
-mkdir -p data
-uv run python -c "from dashboard.synthetic import build_scenario_events as b; b().to_csv('data/synthetic_changelog.csv', index=False)"
-```
-
-## Run the tests
-
-```bash
-uv run ruff check .
-uv run pytest -v
-```
-
-The
