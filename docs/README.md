@@ -75,4 +75,8 @@ Write the events table tests: replay label and sprint changes to rebuild each is
 - **A trend across sprints** for one team: throughput, velocity, cycle time, and three-sprint rolling velocity.
 - **Leadership summary:** a downloadable HTML page with the team table, scope changes, prompts, blocked items, and legends, ready to print or attach.
 
+**Live demo:** https://rpernadeliverydashboard.streamlit.app/
+
+The demo runs on synthetic data only. No company data is in this repository.
+
 Each column has a legend in the app. Each status and rule links back to a numbered decision in [CHANGELOG.md](CHANGELOG.md).
