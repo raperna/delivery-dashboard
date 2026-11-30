@@ -32,3 +32,4 @@ Each layer answers one question and depends only on the layers above it.
 | `loader.py` | Is the file usable? | Checks the header before reading rows, and names missing columns |
 | `events.py` | What was true on this date? | Replays each field's changes up to and including the date |
 | `commitment.py` | What was in the sprint when it started? | Membership and team are read at
+| `summary.py` | What goes in the leadership page? | Formats the report structure as one HTML file; no rules of its own (D-043) |

@@ -40,7 +40,8 @@ Updated at the end of each working session.
 
 ## Current test count
 
-195 passing, 100% line coverage of dashboard/ (CI floor 95%)
+202 passing, 100% line coverage of dashboard/ (CI floor 95%)
+CI fails if coverage of `dashboard/` drops below 95%. The current figure is 100%.
 
 ## Next action
 
@@ -56,7 +57,7 @@ Write the events table tests: replay label and sprint changes to rebuild each is
 
 ## Scope and limits
 
-**Built:** CSV ingestion with named errors for missing columns, team status with the midpoint and percentage rules, scope changes after the sprint started, where-to-look prompts for At risk and Off track teams, blocked items with owners, the trend across sprints, and the 10,000-item scale check.
+**Built:** CSV ingestion with named errors for missing columns, team status with the midpoint and percentage rules, scope changes after the sprint started, where-to-look prompts for At risk and Off track teams, blocked items with owners, the trend across sprints, and the 10,000-item scale check, and a downloadable leadership summary (US-10).
 
 **Not built yet:**
 - Leadership summary export (US-10).
@@ -72,5 +73,6 @@ Write the events table tests: replay label and sprint changes to rebuild each is
 - **Scope changes** per team: items added after the sprint started, and committed items removed, each with its points.
 - **Where to look next** for At risk and Off track teams: prompts for estimation, scope, resourcing, and technical blockers, each stating its figure. These are prompts for the team lead, not causes.
 - **A trend across sprints** for one team: throughput, velocity, cycle time, and three-sprint rolling velocity.
+- **Leadership summary:** a downloadable HTML page with the team table, scope changes, prompts, blocked items, and legends, ready to print or attach.
 
 Each column has a legend in the app. Each status and rule links back to a numbered decision in [CHANGELOG.md](CHANGELOG.md).

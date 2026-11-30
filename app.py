@@ -13,6 +13,7 @@ from dashboard.config import (
 )
 from dashboard.loader import CHANGELOG_COLUMNS, MissingColumnsError, read_export
 from dashboard.report import build_report, sprint_names
+from dashboard.summary import summary_html
 from dashboard.trends import parse_sprint_lines, trend_for_team
 
 DATA_DIR = PROJECT_ROOT / "data"
@@ -137,6 +138,13 @@ if report["blocked"]:
     show_legend("What the blocked item columns mean", BLOCKED_LEGEND)
 else:
     st.write("No blocked items on this date.")
+
+st.download_button(
+    "Download leadership summary (HTML)",
+    data=summary_html(report, sprint, report_day.isoformat()),
+    file_name=f"delivery-summary-{sprint.replace(' ', '-')}.html",
+    mime="text/html",
+)
 
 st.caption(
     "Status uses the percentage thresholds alone (D-024). Items with blank story "
