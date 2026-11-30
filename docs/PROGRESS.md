@@ -49,11 +49,11 @@ Write the events table tests: replay label and sprint changes to rebuild each is
 
 ## Open items
 
-1. **Sprint table columns:** proposed as `sprint_id`, `sprint_name`, `board_id`, `state`, `start_date`, `end_date`. Awaiting your confirmation and the Jira admin's export.
-2. **Admin request:** changelog (status, Sprint, labels, assignee) and sprint list, per board.
-3. **Holiday calendar:** Barcelona 2027 local holidays unverified; use the Ajuntament `.ics` file.
-4. **Sprint names with commas:** unresolved. The parser splits on comma-space.
-5. **Kaggle license:** check before any public sharing of derived data.
+1. **Sprint dates are typed in.** Replace them with a sprint table once the Jira export is confirmed. Proposed columns: `sprint_id`, `sprint_name`, `board_id`, `state`, `start_date`, `end_date`.
+2. **Admin export not yet requested.** Needed: changelog with status, Sprint, labels, assignee, and Story Points, plus the sprint list per board.
+3. **Sprint names containing ", " are split.** The parser splits on comma-space. Test it against the real export.
+4. **2027 local holidays unverified.** Only 2026 is in the holiday fixture. Verify from the Ajuntament `.ics` file before any 2027 sprint is shown.
+5. **Kaggle licence not checked.** The repository holds no Kaggle data. Check the dataset licence before keeping the Kaggle mention in the README.
 
 ## Scope and limits
 
@@ -61,7 +61,6 @@ Write the events table tests: replay label and sprint changes to rebuild each is
 
 **Not built yet:**
 - Leadership summary export (US-10).
-- Sprint dates are typed in. They will come from a sprint table once the Jira export is confirmed.
 
 **Validation not yet done:** the 5% and 10% thresholds are untested against real sprint history. The linear burn-down is known to misjudge back-loaded work, as the trend view shows.
 
