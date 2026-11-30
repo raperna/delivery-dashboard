@@ -8,44 +8,53 @@ Updated at the end of each working session.
 |---|---|---|---|
 | 1 | Requirements | Done | Requirements v0.4 closed |
 | 2 | Design | Done | Decisions D-001 to D-012 logged |
-| 3 | Build | In progress | Loader, labels parser, sprint parser done |
-| 4 | Test | Not started | Scenario and scale tests; synthetic generator |
-| 5 | CI/CD | In progress | Tests and ruff lint on every push |
-| 6 | Deploy | Not started | Streamlit Community Cloud, synthetic data only |
-| 7 | Portfolio | In progress | README and architecture note done; coverage and US-10 pending |
-## Phase 3: step tracker
+| 3 | Build | Done | All backlog logic built and tested, including US-07 and US-08 |
+| 4 | Test | Done | Unit, scenario, edge-case, and scale tests. No automated UI tests |
+| 5 | CI/CD | Done | Lint, tests, and a 95% coverage floor on every push |
+| 6 | Deploy | Done | Live on Streamlit Community Cloud, synthetic data only |
+| 7 | Portfolio | In progress | README and architecture note updated; final read-through on GitHub pending |
 
-| Step | Item | Status | Tests |
+## Phase 3 step tracker
+
+| Step | Item | Status | Test file |
 |---|---|---|---|
-| 1 | Repository skeleton | Done | 1 |
-| 2 | CI pipeline | Done | Green |
-| 3 | Loader and named missing-column errors | Done | 3 |
-| 4 | Labels parser | Done | 5 |
-| 5 | Sprint parser (diff of sprint lists) | Done | 6 |
-| 5a | Story points default and Not assessed rule (D-019) | Done | 9 |
-| 6 | Events table (replay of changes) | Done | 10 |
-| 6a | Sprint membership on any date | Done | 9 |
-| 7 | Commitment at sprint start (D-020) | Done | 10 |
-| 8 | Points and status on any date (D-021) | Done | 7 |
-| 9 | Metrics: throughput, velocity, cycle time | Done | 12 |
-| 10 | Team status rules (D-023, D-024) | Done | 13 |
-| 11 | Team snapshot and team report (D-025, D-026) | Done | 13 |
-| 12 | Blocked items with owners (D-027) | Done | 15 |
-| 13 | Metrics: throughput, velocity, cycle time (D-028 to D-030) | Done | 13 |
-| 14 | Config connection and synthetic scenarios (D-031) | Done | 12 |
-| 15 | Streamlit interface, thin layer over build_report (D-032) | Done (manual check) | 6 |
-| 16 | Trend across sprints (D-035, D-036, D-037) | Done | 17 |
-| 17 | Scale check at 10,000 items (D-038) | Done | 4 |
-| 18 | Scope changes (US-07, D-039) and where-to-look prompts (US-08, D-040); replay cache (D-041) | Done | 12 |
+| 1 | Repository skeleton | Done | test_config.py |
+| 2 | CI pipeline | Done | All files, on every push |
+| 3 | Loader and named missing-column errors | Done | test_loader.py |
+| 4 | Labels parser | Done | test_parsers.py |
+| 5 | Sprint parser (diff of full-list events) | Done | test_sprints.py |
+| 6 | Story points default and Not assessed rule (D-019) | Done | test_status_points.py |
+| 7 | Events table: labels on any date | Done | test_events.py |
+| 8 | Sprint membership on any date | Done | test_sprint_state.py |
+| 9 | Commitment at sprint start, with team (D-020) | Done | test_commitment.py |
+| 10 | Points and status on any date (D-021) | Done | test_field_state.py |
+| 11 | Working-day calendar (D-022) | Done | test_calendar.py |
+| 12 | Team status rules (D-023, D-024) | Done | test_status.py |
+| 13 | Team snapshot and team report (D-025, D-026) | Done | test_snapshot.py |
+| 14 | Blocked items with owners (D-027, D-033) | Done | test_blocked.py |
+| 15 | Metrics: throughput, velocity, cycle time (D-028 to D-030, D-036, D-037) | Done | test_metrics.py |
+| 16 | Trend view across sprints (D-035, D-037) | Done | test_trends.py |
+| 17 | Config connection and synthetic scenarios (D-031) | Done | test_settings.py, test_scenarios.py |
+| 18 | Streamlit interface over build_report (D-032) | Done (manual check) | test_report.py |
+| 19 | Scale check at 10,000 items (D-038, D-041) | Done | test_scale.py |
+| 20 | Scope changes and where-to-look prompts (US-07, US-08; D-039, D-040) | Done | test_signals.py |
+| 21 | Leadership summary download (D-043) | Done | test_summary.py |
 
 ## Current test count
 
-202 passing, 100% line coverage of dashboard/ (CI floor 95%)
-CI fails if coverage of `dashboard/` drops below 95%. The current figure is 100%.
+202 passing. Line coverage of `dashboard/` is 100%. CI fails below 95%.
+
+The per-file breakdown is generated from the suite, not typed in. To regenerate it, run:
+
+```powershell
+uv run pytest --collect-only -q | Select-String "::" | ForEach-Object { ($_ -split "::")[0] } | Group-Object | Select-Object Count, Name
+```
 
 ## Next action
 
-Write the events table tests: replay label and sprint changes to rebuild each issue's state on any date.
+1. Confirm the live app shows the leadership summary button after the latest push.
+2. Read the README on GitHub from top to bottom and fix any wording.
+3. Close Phase 7.
 
 ## Open items
 
@@ -54,21 +63,8 @@ Write the events table tests: replay label and sprint changes to rebuild each is
 3. **Sprint names containing ", " are split.** The parser splits on comma-space. Test it against the real export.
 4. **2027 local holidays unverified.** Only 2026 is in the holiday fixture. Verify from the Ajuntament `.ics` file before any 2027 sprint is shown.
 5. **Kaggle licence not checked.** The repository holds no Kaggle data. Check the dataset licence before keeping the Kaggle mention in the README.
-
-## Scope and limits
-
-**Built:** CSV ingestion with named errors for missing columns, team status with the midpoint and percentage rules, scope changes after the sprint started, where-to-look prompts for At risk and Off track teams, blocked items with owners, the trend across sprints, and the 10,000-item scale check, and a downloadable leadership summary (US-10).
-
-**Not built yet:**
-- Leadership summary export (US-10).
-
-**Validation not yet done:** the 5% and 10% thresholds are untested against real sprint history. The linear burn-down is known to misjudge back-loaded work, as the trend view shows.
-
-## What it shows
-
-- **Team status** for one sprint on one report date: On track, At risk, Off track, Too early, or Not assessed, with the committed, expected, and done story points behind each status.
-- **Speed**, shown as velocity in story points for assessed teams, and throughput in work items for teams that can't be measured in points.
-- **Blocked items** with the owning team, the developer, and working days waiting, longest first.
+6. **Thresholds not backtested.** The 5% and 10% limits are untested against real sprint history.
+7. **No automated UI tests.** The Streamlit page is checked by hand.
 - **Scope changes** per team: items added after the sprint started, and committed items removed, each with its points.
 - **Where to look next** for At risk and Off track teams: prompts for estimation, scope, resourcing, and technical blockers, each stating its figure. These are prompts for the team lead, not causes.
 - **A trend across sprints** for one team: throughput, velocity, cycle time, and three-sprint rolling velocity.
