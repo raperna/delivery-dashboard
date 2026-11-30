@@ -40,7 +40,7 @@ Updated at the end of each working session.
 
 ## Current test count
 
-190 passing (2 config, 3 loader, 5 parsers, 6 sprint, 8 story points, 10 events, 9 sprint state, 10 commitment, 7 field state, 12 calendar, 18 status, 13 snapshot, 18 blocked, 16 metrics, 6 settings, 7 scenarios, 6 report, 17 trends, 5 scale check, 12 signals)
+195 passing, 100% line coverage of dashboard/ (CI floor 95%)
 
 ## Next action
 
