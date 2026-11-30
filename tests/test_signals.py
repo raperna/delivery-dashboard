@@ -140,3 +140,13 @@ def test_report_gives_prompts_only_to_at_risk_and_off_track_teams():
     assert by_team["Backend"]["prompts"] == []
     assert by_team["Frontend"]["status"] == "At risk"
     assert by_team["Frontend"]["prompts"]
+
+def test_no_resourcing_prompt_when_nothing_is_open():
+    prompts = where_to_look("Off track", facts(open_items=0, open_developers=0), NO_SCOPE)
+    assert [p for p in prompts if p["area"] == "Resourcing"] == []
+
+def test_scope_prompt_names_removed_points():
+    removed = {"added": {"count": 0, "points": 0}, "removed": {"count": 1, "points": 2}}
+    prompts = where_to_look("At risk", facts(), removed)
+    scope = [p for p in prompts if p["area"] == "Scope"]
+    assert "2 committed points were removed" in scope[0]["text"]

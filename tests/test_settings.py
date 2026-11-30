@@ -46,3 +46,11 @@ def test_done_and_blocked_status_sets_come_from_config():
     config = load_config()
     assert "Done" in statuses_mapped_to(config, "Done")
     assert statuses_mapped_to(config, "Blocked") == {"Blocked"}
+
+def test_threshold_ordering_is_enforced():
+    with pytest.raises(ValueError, match="at_risk < off_track"):
+        validate_settings(dict(base_settings(), at_risk=0.10, off_track=0.05))
+
+def test_midpoint_must_be_at_least_one():
+    with pytest.raises(ValueError, match="midpoint_working_day"):
+        validate_settings(dict(base_settings(), midpoint_working_day=0))

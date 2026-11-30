@@ -167,3 +167,12 @@ def test_overnight_completion_is_one_day():
         status("DEMO-1", "2026-03-03 09:00:00", "Done", "In Progress"),
     ])
     assert cycle(events)["median"] == 1.0
+
+def test_done_before_start_is_excluded_from_cycle_time():
+    events = make_events([
+        status("DEMO-1", "2026-03-06 09:00:00", "In Progress", "To Do"),
+        status("DEMO-1", "2026-03-04 09:00:00", "Done", "In Progress"),
+    ])
+    result = cycle(events)
+    assert result["count"] == 0
+    assert result["not_started"] == 1
