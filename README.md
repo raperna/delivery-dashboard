@@ -23,10 +23,6 @@ CI fails if coverage of `dashboard/` drops below 95%. The current figure is 100%
 
 **Built:** CSV ingestion with named errors for missing columns, team status with the midpoint and percentage rules, scope changes after the sprint started, where-to-look prompts for At risk and Off track teams, blocked items with owners, the trend across sprints, and the 10,000-item scale check, and a downloadable leadership summary (US-10).
 
-**Not built yet:**
-- Leadership summary export (US-10).
-- Sprint dates are typed in. They will come from a sprint table once the Jira export is confirmed.
-
 **Validation not yet done:** the 5% and 10% thresholds are untested against real sprint history. The linear burn-down is known to misjudge back-loaded work, as the trend view shows.
 
 ## What it shows
